@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafetín Central - UCV</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- MÓDULO DE INGRESO (AUTENTICACIÓN) -->
+    <section id="login-section" class="auth-container">
+        <h1>Cafetín Central</h1>
+        <div class="login-box">
+            <input type="text" id="username" placeholder="Usuario">
+            <input type="password" id="password" placeholder="Contraseña">
+            <button onclick="login()">Ingresar</button>
+        </div>
+    </section>
+
+    <!-- CABECERA DE SESIÓN -->
+    <header id="main-header" style="display:none;">
+        <div class="header-content">
+            <h2 id="session-title">Sesión</h2>
+            <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- MÓDULO DE CLIENTELA -->
+    <main id="client-module" style="display:none;" class="container">
+        <div class="puntos-section">
+            <p><strong>Tienes 150 puntos</strong></p> 
+        </div>
+
+        <section class="cart-box">
+            <h3>Carrito de Compras (<span id="cart-count">0</span> productos)</h3>
+            <table id="cart-table">
+                <thead>
+                    <tr><th>Producto</th><th>Precio</th><th>Acción</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <p><strong>Subtotal: $<span id="cart-subtotal">0.00</span></strong></p>
+        </section>
+
+        <h3>Catálogo Interactivo</h3>
+        <div id="catalog" class="grid-catalog"></div>
+
+        <section class="history-section">
+            <h3>Historial de Compras</h3>
+            <ul id="purchase-history">
+                <li>01/03/2026 - Café con Leche - $1.50</li>
+                <li>05/03/2026 - Empanada de Queso - $1.00</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- MÓDULO DE PERSONAL DE CAJA (PUNTO DE VENTA) -->
+    <main id="cashier-module" style="display:none;" class="container">
+        <h3>Interfaz de Venta</h3>
+        <div class="pos-container">
+            <h4>Seleccionar Productos:</h4>
+            <div id="cashier-catalog" class="grid-catalog-sm"></div>
+            <hr>
+            <h4>Pedido Actual:</h4>
+            <ul id="sale-list"></ul>
+            <p><strong>Total de la Venta: $<span id="sale-total">0.00</span></strong></p>
+            <button onclick="emitirRecibo()" class="btn-action">Finalizar Venta / Emitir Recibo</button>
+        </div>
+    </main>
+
+    <!-- MÓDULO DE PERSONAL DE ADMINISTRACIÓN (GESTIÓN) -->
+    <main id="admin-module" style="display:none;" class="container">
+        <section class="admin-box">
+            <h3>Agregar al Menú</h3>
+            <form id="admin-form">
+                <input type="text" id="prod-name" placeholder="Nombre del producto" required>
+                <input type="number" id="prod-price" placeholder="Precio" step="0.01" required>
+                <input type="text" id="prod-url" placeholder="URL Foto (ej: imagenes/cafe.jpg)" required>
+                <button type="button" onclick="agregarProducto()">Guardar Producto</button>
+            </form>
+        </section>
+
+        <section class="admin-box">
+            <h3>Gestionar Menú Actual (Eliminar)</h3>
+            <div id="admin-menu-list"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
